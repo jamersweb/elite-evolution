@@ -271,7 +271,7 @@
                             <div><strong>Trakheesi Permit:</strong> <span class="badge bg-light text-dark border">{{$property->trakheesi_permit_no ?? '7123984501'}}</span></div>
                             <div><strong>Listing Ref:</strong> <span class="badge bg-light text-dark border">{{$property->reference_no ?? 'EERE-'.$property->id}}</span></div>
                             <div><strong>BRN Broker:</strong> <span class="badge bg-light text-dark border">{{$property->user->brn ?? '52410'}}</span></div>
-                            <div><strong>ORN Agency:</strong> <span class="badge bg-light text-dark border">31244</span></div>
+                            <div><strong>ORN Agency:</strong> <span class="badge bg-light text-dark border">{{ config('compliance.orn') }}</span></div>
                         </div>
                     </div>
                     <div class="text-center mt-3 mt-md-0">
@@ -464,7 +464,7 @@
                     <!-- Direct Contact Buttons -->
                     @php
                         $agentPhone = $property->user->phone ?? '+97145558899';
-                        $agentWhatsapp = $property->user->whatsapp_no ?? '971569700771';
+                        $agentWhatsapp = $property->user->whatsapp_no ?? config('compliance.contact.whatsapp');
                         $waMsg = urlencode("Hello, I am interested in " . $property->title . " (Ref: " . ($property->reference_no ?? 'EERE-'.$property->id) . "). " . url('/detail/' . $property->slug));
                     @endphp
                     <div class="d-grid gap-2 mb-4">

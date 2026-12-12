@@ -273,7 +273,7 @@
 
                 <!-- Instant Quick Action Buttons -->
                 @php
-                    $waNumber = preg_replace('/[^0-9]/', '', $agent->whatsapp_no ?: '971569700771');
+                    $waNumber = preg_replace('/[^0-9]/', '', $agent->whatsapp_no ?: config('compliance.contact.whatsapp'));
                     $waText = urlencode('Hello ' . $agent->name . ', I am inquiring about Dubai luxury properties on Elite Evolution.');
                     $telDigits = preg_replace('/[^0-9+]/', '', (string) $agent->phone);
                     if ($telDigits !== '' && strpos($telDigits, '+') !== 0) {

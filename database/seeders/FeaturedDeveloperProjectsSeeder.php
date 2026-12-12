@@ -22,9 +22,11 @@ class FeaturedDeveloperProjectsSeeder extends Seeder
                 ?: User::query()->orderBy('id')->first()
         )->id;
 
-        $developers = Developer::whereIn('slug', ['damac', 'binghatti', 'emaar', 'nakheel'])
+        $developers = Developer::whereIn('slug', ['damac', 'binghatti', 'emaar', 'nakheel', 'omniyat', 'deyaar'])
             ->get()
             ->keyBy('slug');
+
+        $this->describeDevelopers($developers);
 
         foreach ($this->projects() as $index => $project) {
             $developer = $developers->get($project['developer']);
@@ -49,22 +51,27 @@ class FeaturedDeveloperProjectsSeeder extends Seeder
             $property->land_type = 'residential';
             $property->type = 'sale';
             $property->property_type = $project['property_type'];
-            $property->completion_status = 'Off-plan';
+            $completion = $project['completion_status'] ?? 'Off-plan';
+            $state = $project['state'] ?? 'Dubai';
+            $location = $project['location'] ?? ($project['community'].', '.$state);
+            $property->completion_status = $completion;
             $property->handover_date = $project['handover'] ?? null;
             $property->layout_type = $project['units'] ?? null;
             $property->size = $project['size'] ?? null;
             $property->price = $project['price'] ?? null;
-            $property->country = 'United Arab Emirates';
-            $property->state = 'Dubai';
+            $property->country = $project['country'] ?? 'United Arab Emirates';
+            $property->state = $state;
             $property->community = $project['community'];
             $property->building = $project['title'];
-            $property->location = $project['community'].', Dubai';
-            $property->completesearch = $project['community'].', Dubai';
+            $property->location = $location;
+            $property->completesearch = $location;
             $property->is_verified = false;
-            $property->is_new_project = true;
+            $property->is_new_project = array_key_exists('is_new_project', $project)
+                ? (bool) $project['is_new_project']
+                : true;
             $property->meta_title = $project['title'].' by '.$developer->name.' | Elite Evolution';
             $property->meta_description = Str::limit($project['description'], 160, '');
-            $property->meta_tag = $developer->name.', '.$project['community'].', off-plan, Dubai';
+            $property->meta_tag = $developer->name.', '.$project['community'].', '.($completion === 'Ready' ? 'ready' : 'off-plan').', '.$state;
             $property->save();
             Property::where('id', $property->id)->update([
                 'created_at' => now()->subSeconds($index),
@@ -185,7 +192,9 @@ class FeaturedDeveloperProjectsSeeder extends Seeder
             $this->damac(),
             $this->binghatti(),
             $this->emaar(),
-            $this->nakheel()
+            $this->nakheel(),
+            $this->omniyat(),
+            $this->deyaar()
         );
 
         return $projects;
@@ -348,9 +357,83 @@ class FeaturedDeveloperProjectsSeeder extends Seeder
         ];
     }
 
-    private function row($developer, $id, $title, $community, $propertyType, $price, $units, $handover, $size, $description, $image)
+    private function omniyat()
     {
         return [
+            $this->row('omniyat', 'omniyat-the-alba-residences', 'The Alba Residences', 'Palm Jumeirah', 'Apartment', null, '88 residences and 3 super penthouses', 'Q3 2028', '2,674 to 32,758 sq.ft',
+                'The Alba Residences is Omniyat’s Dorchester Collection address on Palm Jumeirah, designed by Zaha Hadid Architects. The release covers 88 residences in two to four bedrooms, plus three six-bedroom super penthouses. Ask us which homes are still available.',
+                'https://cdn.prod.website-files.com/64d10d152d5483b843123d85/69c3e8fa7511fc3368cf94f0_alba-residences-01.webp'),
+            $this->row('omniyat', 'omniyat-the-alba-resort-residences', 'The Alba Resort Residences', 'Palm Jumeirah', 'Apartment', null, '65 resort residences', '2028', '1,592 to 5,023 sq.ft',
+                'The Alba Resort Residences is the furnished resort collection beside The Alba on Palm Jumeirah, designed by Zaha Hadid Architects and managed with Dorchester Collection. Homes are two and three bedrooms. Ask us for the current release.',
+                'https://cdn.prod.website-files.com/64d10d152d5483b843123d85/6811ae4ce2cb5ef9a383282d_LIV3021_Plot31_S290_EXT_BeachHero1_R06%20Sky%20Extended.webp'),
+            $this->row('omniyat', 'omniyat-orla-infinity', 'ORLA Infinity', 'Palm Jumeirah', 'Apartment', null, 'Four-bedroom duplex residences', '2027', null,
+                'ORLA Infinity is Omniyat’s Dorchester Collection duplex collection on Palm Jumeirah, with four-bedroom residences due in 2027. Ask us which homes are still available.',
+                'https://cdn.prod.website-files.com/64d10d152d5483b843123d85/65270e1ced371686c8529246_orla-inf-masterpiece-d.webp'),
+            $this->row('omniyat', 'omniyat-orla', 'ORLA', 'Palm Jumeirah', 'Apartment', null, '89 residences, 2 super penthouses, 1 sky palace and 1 mansion', '2027', '2,799 to 30,678 sq.ft',
+                'ORLA, Dorchester Collection, Dubai is Omniyat’s beachfront residence on the Palm Jumeirah crescent, designed by Foster + Partners. The collection runs from two to five bedrooms, with super penthouses, a sky palace and a mansion. Completion is set for 2027. Ask us for availability.',
+                'https://cdn.prod.website-files.com/64d10d152d5483b843123d85/65270dd5c5cc5fa52831d3b9_orla-masterpieces-d.webp'),
+            $this->row('omniyat', 'omniyat-vela', 'VELA', 'Marasi Bay', 'Apartment', null, '38 residences, 3 penthouses and 1 sky palace', 'Q4 2027', '4,253 to 11,727 sq.ft',
+                'VELA, Dorchester Collection, Dubai is Omniyat’s waterfront tower at Marasi Bay, designed by Foster + Partners. It holds 38 residences of three to five bedrooms, three penthouses and a sky palace, with completion targeted for Q4 2027. Ask us for the current price list.',
+                'https://cdn.prod.website-files.com/64d10d152d5483b843123d85/65270dbad50cb0a612dd0af2_vela-masterpiece-d.webp'),
+            $this->row('omniyat', 'omniyat-vela-viento', 'VELA Viento', 'Marasi Bay', 'Apartment', null, '95 residences', 'Q3 2027', '2,792 to 20,841 sq.ft',
+                'VELA Viento, Dorchester Collection, Dubai sits above Marasi Bay with 95 residences, from two-bedroom Viento homes to sky-bridge duplexes, Horizon residences and a celestial penthouse. Completion is targeted for Q3 2027. Ask us which lines are open.',
+                'https://cdn.prod.website-files.com/64d10d152d5483b843123d85/655f490c85bd07c96905b1a2_vela-viento-residences-d.webp'),
+            $this->row('omniyat', 'omniyat-ava', 'AVA at Palm Jumeirah', 'Palm Jumeirah', 'Apartment', null, '16 residences and 1 sky palace', '2026', '6,700 to 33,000 sq.ft',
+                'AVA at Palm Jumeirah is Omniyat’s Dorchester Collection of 16 full-floor residences and one five-bedroom sky palace. Four-bedroom homes start around 6,700 sq.ft, and completion is set for 2026. Ask us which residences are still available.',
+                'https://cdn.prod.website-files.com/64d10d152d5483b843123d85/65270dc478e7ea3ebd2a010f_ava-masterpieces-d.webp'),
+            $this->row('omniyat', 'omniyat-one-at-palm-jumeirah', 'One at Palm Jumeirah', 'Palm Jumeirah', 'Apartment', null, 'Three and four bedroom residences and six-bedroom penthouses', '2021', null,
+                'One at Palm Jumeirah is Omniyat’s completed Dorchester Collection residence on Palm Jumeirah, with three and four bedroom homes and six-bedroom penthouses. Ask us what is available to buy now.',
+                'https://cdn.prod.website-files.com/64d10d152d5483b843123d85/65270de9ed371686c8524d13_opj-masterpieces-d.webp',
+                ['completion_status' => 'Ready', 'is_new_project' => false]),
+        ];
+    }
+
+    private function deyaar()
+    {
+        return [
+            $this->row('deyaar', 'deyaar-dwtn-residences', 'DWTN Residences', 'Business Bay', 'Apartment', null, '1 to 4 bedroom duplexes, penthouses and a royal palace bedroom', 'Q4 2029', '764 to 18,330 sq.ft',
+                'DWTN Residences is Deyaar’s Business Bay release of one to four bedroom duplexes, penthouses and a royal palace bedroom, from 764 to 18,330 sq.ft. Handover is expected in Q4 2029. Ask us for the current starting price.',
+                'https://www.deyaar.ae/wp-content/uploads/2025/08/dtw_th-1.jpg'),
+            $this->row('deyaar', 'deyaar-parkfive', 'ParkFive', 'Dubai Production City', 'Apartment', null, 'Studio to 3 bedroom apartments', 'Q3 2027', '433 to 1,277 sq.ft',
+                'ParkFive is Deyaar’s apartment community in Dubai Production City, with studios to three bedroom homes from 433 to 1,277 sq.ft. Handover for the first buildings is expected in Q3 2027. Ask us which plots are on sale.',
+                'https://www.deyaar.ae/wp-content/uploads/2024/11/DEYAAR_Arcadian03_CGI09_03_16K-Plot-4.jpg'),
+            $this->row('deyaar', 'deyaar-aya', 'AYA', 'Umm Al Quwain', 'Apartment', null, 'Studio to 3 bedroom apartments', 'Q4 2027', '369 to 7,500 sq.ft',
+                'AYA is Deyaar’s beachfront residence in Umm Al Quwain, with studios to three bedroom homes from 369 to 7,500 sq.ft. Handover is expected in Q4 2027. Ask us for the current price and payment plan.',
+                'https://www.deyaar.ae/wp-content/uploads/2025/02/aya-thmb-1.png',
+                ['state' => 'Umm Al Quwain', 'location' => 'Umm Al Quwain']),
+            $this->row('deyaar', 'deyaar-eleve', 'ELEVE', 'Jebel Ali', 'Apartment', null, 'Studio to 3 bedroom apartments', 'Q2 2027', '409 to 2,938 sq.ft',
+                'ELEVE is Deyaar’s Jebel Ali residence, with studios to three bedroom apartments from 409 to 2,938 sq.ft. Handover is expected in Q2 2027. Ask us for the current release and payment plan.',
+                'https://www.deyaar.ae/wp-content/uploads/2024/02/DEYAAR-TOWER_Aerial-Rear-View_Night-scaled.jpg'),
+            $this->row('deyaar', 'deyaar-talia', 'Talia', 'Al Furjan', 'Apartment', null, 'Studio to 2 bedroom apartments', 'Q2 2026', '670 to 1,465 sq.ft',
+                'Talia is Deyaar’s Al Furjan residence, with studios to two bedroom apartments from 670 to 1,465 sq.ft. The building is in its handover phase. Ask us which homes are still for sale.',
+                'https://www.deyaar.ae/wp-content/uploads/2023/07/Talia-4-scaled.jpg'),
+            $this->row('deyaar', 'deyaar-mar-casa', 'Mar Casa', 'Dubai Maritime City', 'Apartment', null, 'Studio to 3 bedroom apartments', 'Q4 2026', '800 to 1,600 sq.ft',
+                'Mar Casa is Deyaar’s waterfront residence at Dubai Maritime City, with studios to three bedroom apartments from 800 to 1,600 sq.ft. Handover is expected in Q4 2026. Ask us for availability.',
+                'https://www.deyaar.ae/wp-content/uploads/2023/07/Rectangle-143-2-scaled.jpg'),
+        ];
+    }
+
+    private function describeDevelopers($developers)
+    {
+        $blurbs = [
+            'omniyat' => '<p>Omniyat is a Dubai developer of limited residential collections, including Dorchester Collection addresses on Palm Jumeirah and at Marasi Bay. Ask us which residences are still available.</p>',
+            'deyaar' => '<p>Deyaar is a Dubai-listed developer with apartments in Business Bay, Dubai Production City, Jebel Ali, Al Furjan, Dubai Maritime City and Umm Al Quwain. Ask us for the current price and payment plan on each release.</p>',
+        ];
+
+        foreach ($blurbs as $slug => $html) {
+            $developer = $developers->get($slug);
+            if ($developer && blank($developer->description)) {
+                $developer->description = $html;
+                $developer->meta_title = $developer->meta_title ?: ($developer->name.' properties in Dubai | Elite Evolution');
+                $developer->meta_description = $developer->meta_description ?: Str::limit(strip_tags($html), 160, '');
+                $developer->save();
+            }
+        }
+    }
+
+    private function row($developer, $id, $title, $community, $propertyType, $price, $units, $handover, $size, $description, $image, array $extra = [])
+    {
+        return array_merge([
             'developer' => $developer,
             'id' => $id,
             'title' => $title,
@@ -362,6 +445,6 @@ class FeaturedDeveloperProjectsSeeder extends Seeder
             'size' => $size,
             'description' => $description,
             'image' => $image,
-        ];
+        ], $extra);
     }
 }

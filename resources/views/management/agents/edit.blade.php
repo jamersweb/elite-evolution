@@ -89,13 +89,13 @@
 
                     <div class="col-md-4 form-group">
                         <label class="font-weight-bold">Phone Number</label>
-                        <input type="text" name="phone" class="form-control" placeholder="+971 56 970 0771" value="{{ old('phone', $agent->phone) }}">
+                        <input type="text" name="phone" class="form-control" placeholder="{{ config('compliance.contact.phone_display') }}" value="{{ old('phone', $agent->phone) }}">
                     </div>
 
                     <div class="col-md-4 form-group">
                         <label class="font-weight-bold">WhatsApp Number</label>
-                        <input type="text" name="whatsapp_no" class="form-control" placeholder="971569700771" value="{{ old('whatsapp_no', $agent->whatsapp_no) }}">
-                        <small class="text-muted">Numeric with country code (e.g. 971569700771).</small>
+                        <input type="text" name="whatsapp_no" class="form-control" placeholder="{{ config('compliance.contact.whatsapp') }}" value="{{ old('whatsapp_no', $agent->whatsapp_no) }}">
+                        <small class="text-muted">Numeric with country code (e.g. {{ config('compliance.contact.whatsapp') }}).</small>
                     </div>
 
                     <div class="col-md-4 form-group">

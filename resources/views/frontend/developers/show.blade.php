@@ -42,7 +42,7 @@
                     </div>
                     <div class="gd-actions">
                         <a class="gd-btn" href="#guidance">Ask for details</a>
-                        <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone=971569700771&text={{ urlencode('I am interested in '.$developer->name.' properties') }}" target="_blank" rel="noopener">WhatsApp</a>
+                        <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone={{ config('compliance.contact.whatsapp') }}&text={{ urlencode('I am interested in '.$developer->name.' properties') }}" target="_blank" rel="noopener">WhatsApp</a>
                     </div>
                 </div>
                 <div class="gd-card" style="min-height: 280px; display:flex; align-items:center; justify-content:center; background:#111;">
@@ -125,12 +125,12 @@
                     <h3 style="font-family: Avenir-Heavy, sans-serif; text-transform: uppercase;">Interested in {{ $developer->name }} properties?</h3>
                     <p>Tell us the budget and whether you want ready or off-plan.</p>
                     <a class="gd-btn" href="#guidance">Ask for details</a>
-                    <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone=971569700771&text={{ urlencode('Interested in '.$developer->name) }}" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone={{ config('compliance.contact.whatsapp') }}&text={{ urlencode('Interested in '.$developer->name) }}" target="_blank" rel="noopener">WhatsApp</a>
                 </aside>
             </div>
         </section>
 
-        @if($agents->count())
+        @if(config('features.brokers_directory') && $agents->count())
         <section class="gd-section gd-section-cream">
             <div class="gd-wrap">
                 <div class="gd-section-head"><h2>Agents working with {{ $developer->name }}</h2></div>

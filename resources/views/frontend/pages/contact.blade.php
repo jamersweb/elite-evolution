@@ -87,11 +87,11 @@ Contact Elite Evolution Real Estate in Dubai to buy, sell or invest. Call, Whats
                             <span class="elementor-icon-list-text">Saeed Haseeb Building Port Saeed, Deira, PO Box 233025 Dubai, UAE</span>
                         </li>
                         <li class="icon-list-item">
-                            <a href="tel:+971569700771">
+                            <a href="tel:{{ config('compliance.contact.phone_tel') }}">
 
 												<span class="elementor-icon-list-icon">
 							<i aria-hidden="true" class="fas fa-phone-alt"></i>						</span>
-                                <span class="elementor-icon-list-text">+971 56 970 0771</span>
+                                <span class="elementor-icon-list-text">{{ config('compliance.contact.phone_display') }}</span>
 {{--                                <span class="elementor-icon-list-text">+971 58 659 2743</span>--}}
                             </a>
                         </li>

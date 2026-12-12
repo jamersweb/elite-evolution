@@ -23,8 +23,8 @@
                     <a href="{{ url('/') }}" class="btn btn-dark px-4 py-2 text-uppercase fw-semibold" style="letter-spacing: 1px;">
                         Return Home
                     </a>
-                    <a href="{{ url('/agents') }}" class="btn btn-outline-dark px-4 py-2 text-uppercase fw-semibold" style="letter-spacing: 1px;">
-                        Meet Our Brokers
+                    <a href="{{ url('/contact-us') }}" class="btn btn-outline-dark px-4 py-2 text-uppercase fw-semibold" style="letter-spacing: 1px;">
+                        Contact Us
                     </a>
                     <a href="{{ url('/listing/sale') }}" class="btn btn-outline-secondary px-4 py-2 text-uppercase fw-semibold" style="letter-spacing: 1px;">
                         Browse Properties

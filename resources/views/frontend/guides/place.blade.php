@@ -30,7 +30,7 @@
                 </div>
                 <div class="gd-actions">
                     <a class="gd-btn" href="#guidance">Enquire</a>
-                    <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone=971569700771&text={{ urlencode('I would like details on '.$place['name']) }}" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone={{ config('compliance.contact.whatsapp') }}&text={{ urlencode('I would like details on '.$place['name']) }}" target="_blank" rel="noopener">WhatsApp</a>
                 </div>
             </div>
             <div class="gd-split-photo" style="background-image: url('{{ $image }}')" role="img" aria-label="{{ $place['name'] }}"></div>
@@ -133,7 +133,7 @@
                 <h3 style="font-family: Avenir-Heavy, sans-serif; text-transform: uppercase;">Looking for property in this area?</h3>
                 <p>A broker who covers {{ $place['name'] }} can shortlist from the live book.</p>
                 <a class="gd-btn" href="#guidance">Enquire</a>
-                <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone=971569700771&text={{ urlencode('Looking in '.$place['name']) }}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone={{ config('compliance.contact.whatsapp') }}&text={{ urlencode('Looking in '.$place['name']) }}" target="_blank" rel="noopener">WhatsApp</a>
             </aside>
         </div>
     </section>
@@ -156,7 +156,7 @@
     </section>
     @endif
 
-    @if($agents->count())
+    @if(config('features.brokers_directory') && $agents->count())
     <section class="gd-section">
         <div class="gd-wrap">
             <div class="gd-section-head">

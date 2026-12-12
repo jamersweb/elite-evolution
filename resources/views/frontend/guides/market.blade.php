@@ -84,7 +84,7 @@
                 <h3 style="font-family: Avenir-Heavy, sans-serif; text-transform: uppercase;">Looking in {{ $market['name'] }}?</h3>
                 <p>Share the brief and a licensed broker will tell you what we can open.</p>
                 <a class="gd-btn" href="#guidance">Enquire</a>
-                <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone=971569700771&text={{ urlencode('I am looking in '.$market['name']) }}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone={{ config('compliance.contact.whatsapp') }}&text={{ urlencode('I am looking in '.$market['name']) }}" target="_blank" rel="noopener">WhatsApp</a>
             </aside>
         </div>
     </section>

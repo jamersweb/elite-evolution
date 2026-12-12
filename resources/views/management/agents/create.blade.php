@@ -75,12 +75,12 @@
 
                     <div class="col-md-4 form-group">
                         <label class="font-weight-bold">Phone Number</label>
-                        <input type="text" name="phone" class="form-control" placeholder="+971 56 970 0771" value="{{ old('phone') }}">
+                        <input type="text" name="phone" class="form-control" placeholder="{{ config('compliance.contact.phone_display') }}" value="{{ old('phone') }}">
                     </div>
 
                     <div class="col-md-4 form-group">
                         <label class="font-weight-bold">WhatsApp Number</label>
-                        <input type="text" name="whatsapp_no" class="form-control" placeholder="971569700771" value="{{ old('whatsapp_no') }}">
+                        <input type="text" name="whatsapp_no" class="form-control" placeholder="{{ config('compliance.contact.whatsapp') }}" value="{{ old('whatsapp_no') }}">
                         <small class="text-muted">Numeric with country code (no '+' or spaces), used for 1-click WhatsApp buttons.</small>
                     </div>
 

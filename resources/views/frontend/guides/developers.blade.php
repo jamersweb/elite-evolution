@@ -61,7 +61,7 @@
                                 <span><b>{{ $developer->listings_count }}</b> listings</span>
                                 <span><b>{{ $areas }}</b> areas</span>
                             </div>
-                            <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone=971569700771&text={{ urlencode('I am interested in '.$developer->name) }}" target="_blank" rel="noopener">WhatsApp</a>
+                            <a class="gd-btn-line" href="https://api.whatsapp.com/send?phone={{ config('compliance.contact.whatsapp') }}&text={{ urlencode('I am interested in '.$developer->name) }}" target="_blank" rel="noopener">WhatsApp</a>
                         </article>
                     @endforeach
                 </div>

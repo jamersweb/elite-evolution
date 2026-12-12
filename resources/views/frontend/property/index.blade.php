@@ -455,10 +455,12 @@
                         <i class="fa-solid fa-chevron-right text-muted small"></i>
                     </a>
                     @endif
+                    @if(config('features.brokers_directory'))
                     <a href="{{ url('agents') }}" class="text-decoration-none text-dark d-flex align-items-center justify-content-between py-1">
                         <span><i class="fa-solid fa-user-tie text-warning me-2"></i> Meet Our Licensed Brokers</span>
                         <i class="fa-solid fa-chevron-right text-muted small"></i>
                     </a>
+                    @endif
                 </div>
             </div>
 

@@ -91,7 +91,9 @@
                     @endif
                     <li><a href="{{url('areas')}}" class="link">Areas</a></li>
                     <li><a href="{{url('developers')}}" class="link">Developers</a></li>
+                    @if(config('features.brokers_directory'))
                     <li><a href="{{url('agents')}}" class="link">Licensed Brokers</a></li>
+                    @endif
                     <li><a href="{{url('contact-us')}}" class="link">Contact Us</a></li>
                     <li><a href="{{url('career')}}" class="link">Careers</a></li>
                     {{-- Market Insights hidden until current content is ready --}}

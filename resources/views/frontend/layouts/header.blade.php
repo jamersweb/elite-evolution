@@ -81,7 +81,13 @@
                 <span class="visually-hidden">Elite Evolution Real Estate</span>
             </a>
             <div class="ee-header-tools">
-                <a class="ee-nav-phone" href="tel:+971569700771">+971 56 970 0771</a>
+                <a class="ee-nav-phone" href="tel:{{ config('compliance.contact.phone_tel') }}">{{ config('compliance.contact.phone_display') }}</a>
+                <a class="ee-nav-call" href="tel:{{ config('compliance.contact.phone_tel') }}" aria-label="Call {{ config('compliance.contact.phone_display') }}">
+                    <i class="fa-solid fa-phone"></i>
+                </a>
+                <a class="ee-nav-wa" href="https://wa.me/{{ config('compliance.contact.whatsapp') }}?text={{ urlencode('Hello Elite Evolution, I would like to speak with an advisor.') }}" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
                 <select class="form-select font-weihgt" id="mySelect" aria-label="Country">
                     <option {{session('country') ==  'uae' ? 'selected' : ''}} value="{{url('/country/uae')}}">UAE</option>
                     <option {{session('country') ==  'uk' ? 'selected' : ''}}  value="{{url('/country/uk')}}">UK</option>
@@ -232,9 +238,11 @@
                     </div>
                 </li>
 
+                @if(config('features.brokers_directory'))
                 <li class="nav-item">
                     <a class="nav-link font-weihgt" href="{{url('/agents')}}">Brokers & Agents</a>
                 </li>
+                @endif
             </ul>
         </div>
     </div>

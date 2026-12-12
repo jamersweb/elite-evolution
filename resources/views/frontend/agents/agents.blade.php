@@ -232,7 +232,7 @@
                                 </a>
                                 <div class="d-flex gap-2">
                                     @php
-                                        $waNum = preg_replace('/[^0-9]/', '', $broker->whatsapp_no ?: '971569700771');
+                                        $waNum = preg_replace('/[^0-9]/', '', $broker->whatsapp_no ?: config('compliance.contact.whatsapp'));
                                         $waMsg = urlencode('Hello ' . $broker->name . ', I am inquiring about Dubai luxury properties through Elite Evolution.');
                                     @endphp
                                     <a href="https://api.whatsapp.com/send?phone={{ $waNum }}&text={{ $waMsg }}" target="_blank" class="broker-btn-wa" title="WhatsApp Broker">

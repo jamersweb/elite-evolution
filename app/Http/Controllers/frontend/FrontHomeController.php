@@ -593,10 +593,10 @@ class FrontHomeController extends Controller
                 'name' => 'Graeme Highlands',
                 'email' => 'graeme@eliteevolutionrealestate.ae',
                 'password' => bcrypt('password123'),
-                'phone' => '+971 56 970 0771',
+                'phone' => config('compliance.contact.phone_display'),
             ];
             if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'slug')) $createData['slug'] = 'graeme';
-            if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'whatsapp_no')) $createData['whatsapp_no'] = '971569700771';
+            if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'whatsapp_no')) $createData['whatsapp_no'] = config('compliance.contact.whatsapp');
             if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'brn')) $createData['brn'] = '78334';
             if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'experience')) $createData['experience'] = '8+ Years in Prime Dubai Real Estate';
             if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'occupation')) $createData['occupation'] = 'Senior Luxury Property Advisor';

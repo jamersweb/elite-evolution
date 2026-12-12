@@ -130,6 +130,9 @@ class RealEstatePortalTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('EERE-V-101'); // Reference number
         $response->assertSee('7123984501'); // Trakheesi Permit
+        $response->assertSee('ORN Agency');
+        $response->assertSee(config('compliance.orn'));
+        $response->assertDontSee('31244');
     }
 
     public function test_company_trakheesi_qr_is_limited_to_general_promotion()
@@ -141,6 +144,8 @@ class RealEstatePortalTest extends TestCase
             ->assertOk()
             ->assertSee($permit)
             ->assertSee($qr)
+            ->assertSee('ORN '.config('compliance.orn'))
+            ->assertDontSee('31244')
             ->assertSee('General company promotion only');
 
         $this->get('/contact-us')
@@ -219,7 +224,10 @@ class RealEstatePortalTest extends TestCase
         // Blog section is temporarily hidden until current insights are published
         $response->assertDontSee('The Blog');
         $response->assertSee('jumeirah-welcome.mp4');
-        $response->assertSee('wa.me/971569700771', false);
+        $response->assertSee('wa.me/971505822180', false);
+        $response->assertSee('+971 50 582 2180');
+        $response->assertDontSee('Brokers & Agents');
+        $response->assertDontSee('Meet the Agents');
     }
 
     public function test_blog_routes_redirect_home_while_insights_are_hidden()

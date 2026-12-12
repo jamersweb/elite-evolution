@@ -350,7 +350,7 @@
             <div class="col-sm-6 col-lg-3">
                 <div class="ee-trust-item">
                     <i class="fa-solid fa-shield-halved"></i>
-                    <div><strong>DLD &amp; RERA Licensed</strong><span>ORN 31244</span></div>
+                    <div><strong>DLD &amp; RERA Licensed</strong><span>ORN {{ config('compliance.orn') }}</span></div>
                 </div>
             </div>
             <div class="col-sm-6 col-lg-3">
@@ -469,7 +469,7 @@
 @endif
 
 {{-- Agents --}}
-@if(count($agent))
+@if(config('features.brokers_directory') && count($agent))
 <section class="ee-section">
     <div class="container">
         <div class="ee-section-head">

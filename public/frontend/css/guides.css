@@ -58,8 +58,27 @@
     font-size: 14px;
     letter-spacing: .2px;
     white-space: nowrap;
-    margin-right: 10px;
+    margin-right: 8px;
 }
+
+.ee-nav-wa,
+.ee-nav-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--ee-ink);
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.ee-nav-call { display: none; }
+
+.ee-nav-wa { margin-right: 6px; color: #128C7E; }
+
+.ee-nav-wa:hover,
+.ee-nav-call:hover { color: var(--ee-gold); }
 
 .ee-heart { color: var(--ee-ink); }
 .ee-heart:hover { color: var(--ee-gold); }
@@ -71,6 +90,8 @@
 
 .nav-banner.is-overlay:not(:hover):not(.menu-open):not(:focus-within) .navbar-nav .nav-link,
 .nav-banner.is-overlay:not(:hover):not(.menu-open):not(:focus-within) .ee-nav-phone,
+.nav-banner.is-overlay:not(:hover):not(.menu-open):not(:focus-within) .ee-nav-wa,
+.nav-banner.is-overlay:not(:hover):not(.menu-open):not(:focus-within) .ee-nav-call,
 .nav-banner.is-overlay:not(:hover):not(.menu-open):not(:focus-within) .ee-heart {
     color: #fff !important;
 }
@@ -479,6 +500,7 @@
     .gd-grid-3, .gd-grid-4, .gd-grid-2 { grid-template-columns: 1fr 1fr; }
     .gd-banner { flex-direction: column; align-items: flex-start; }
     .ee-nav-phone { display: none; }
+    .ee-nav-call { display: inline-flex; }
 }
 
 @media (max-width: 640px) {
