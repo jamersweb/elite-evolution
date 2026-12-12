@@ -7,6 +7,7 @@ use App\Models\Developer;
 use App\Models\Property;
 use App\Models\User;
 use App\Support\MarketGuide;
+use Database\Seeders\FeaturedDeveloperProjectsSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 
@@ -159,6 +160,14 @@ class GuideController extends Controller
 
     public function developers(Request $request)
     {
+        if (!app()->runningUnitTests()) {
+            try {
+                (new FeaturedDeveloperProjectsSeeder())->ensure(['omniyat', 'deyaar']);
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
+        }
+
         $developers = Developer::query()->where('status', 1)->withCount([
             'property as listings_count' => function ($query) {
                 $query->where('status', 1);

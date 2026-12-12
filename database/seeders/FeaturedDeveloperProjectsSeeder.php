@@ -14,7 +14,31 @@ use Illuminate\Support\Str;
 
 class FeaturedDeveloperProjectsSeeder extends Seeder
 {
-    public function run()
+    public function ensure(array $slugs)
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasColumn('properties', 'sync_source')) {
+            return;
+        }
+
+        $wanted = [];
+        foreach ($this->projects() as $project) {
+            if (in_array($project['developer'], $slugs, true)) {
+                $wanted[] = $project['id'];
+            }
+        }
+        if (!$wanted) {
+            return;
+        }
+
+        $have = Property::where('sync_source', 'featured-project')->whereIn('sync_id', $wanted)->count();
+        if ($have >= count($wanted)) {
+            return;
+        }
+
+        $this->run($slugs);
+    }
+
+    public function run(?array $only = null)
     {
         $agentId = optional(
             User::where('email', 'graeme@eliteevolutionrealestate.ae')->first()
@@ -22,13 +46,17 @@ class FeaturedDeveloperProjectsSeeder extends Seeder
                 ?: User::query()->orderBy('id')->first()
         )->id;
 
-        $developers = Developer::whereIn('slug', ['damac', 'binghatti', 'emaar', 'nakheel', 'omniyat', 'deyaar'])
+        $developerSlugs = $only ?: ['damac', 'binghatti', 'emaar', 'nakheel', 'omniyat', 'deyaar'];
+        $developers = Developer::whereIn('slug', $developerSlugs)
             ->get()
             ->keyBy('slug');
 
         $this->describeDevelopers($developers);
 
         foreach ($this->projects() as $index => $project) {
+            if ($only && !in_array($project['developer'], $only, true)) {
+                continue;
+            }
             $developer = $developers->get($project['developer']);
             if (!$developer) {
                 $this->command && $this->command->warn('Skipped '.$project['title'].': developer '.$project['developer'].' is missing.');

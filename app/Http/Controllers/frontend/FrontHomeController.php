@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\frontend;
 
 use App\Http\Controllers\Controller;
+use Database\Seeders\FeaturedDeveloperProjectsSeeder;
 use App\Models\Developer;
 use App\Models\Searches;
 use App\Models\Property;
@@ -60,6 +61,14 @@ class FrontHomeController extends Controller
 
     public function Developer($slug)
     {
+        if (!app()->runningUnitTests() && in_array($slug, ['omniyat', 'deyaar'], true)) {
+            try {
+                (new FeaturedDeveloperProjectsSeeder())->ensure(['omniyat', 'deyaar']);
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
+        }
+
         $developer = Developer::whereSlug($slug)->firstOrFail();
         $this->applyPageSeo($developer, config('seo_pages.developers.' . $slug));
         $base = Property::where('developer_id', $developer->id)->where('status', 1);
